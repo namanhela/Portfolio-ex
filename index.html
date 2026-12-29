@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair Zone Family Salon | Hair & Beauty Salon in Ariadaha, Kolkata</title>
+<meta name="description" content="Hair Zone Family Salon, Ariadaha, Kolkata. Haircuts, colouring, hair spa, facials, waxing and grooming. Book on WhatsApp: 08777867484.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Hair Zone Family Salon","telephone":"+918777867484","address":{"@type":"PostalAddress","streetAddress":"72, Beharilal Ghosh Rd, Nowdapara, SP Paul Pally, Ariadaha","addressLocality":"Kolkata","addressRegion":"West Bengal","postalCode":"700057","addressCountry":"IN"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#151515',gold:'#C8A46A',ivory:'#FAF7F2',beige:'#E8DED0',char:'#292929'},fontFamily:{display:['"Playfair Display"','Georgia','serif'],body:['Poppins','system-ui','sans-serif']}}}}</script>
+<style>
+html{scroll-behavior:smooth}section{scroll-margin-top:72px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.85rem 1.6rem;font-weight:500;transition:.3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #c8a46a55}
+.gold{background:linear-gradient(120deg,#b58d50,#e4c992,#C8A46A);color:#151515}
+.arch{border-radius:999px 999px 20px 20px;border:1px solid #C8A46A;padding:10px}
+.arch>img{border-radius:999px 999px 14px 14px}
+.ph{background:linear-gradient(135deg,#E8DED0,#C8A46A)}
+.glass{background:#ffffff14;backdrop-filter:blur(12px);border:1px solid #c8a46a55}
+.field{width:100%;border-radius:12px;border:1px solid #d8cbb8;background:#fff;color:#292929;padding:.75rem 1rem}
+a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #C8A46A;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="bg-ivory text-char font-body">
+<div id="root"></div>
+<noscript>Hair Zone Family Salon. Call 08777867484.</noscript>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react=window.React</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.383.0/dist/umd/lucide-react.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect}=React;
+const {motion,AnimatePresence,MotionConfig,useScroll,useTransform}=Motion;
+const I=LucideReact;
+
+/* ===== EDIT YOUR DETAILS AND PHOTOS HERE ===== */
+const SALON={name:'HAIR ZONE FAMILY SALON',phone:'08777867484',wa:'918777867484',
+ address:'72, Beharilal Ghosh Rd, Nowdapara, SP Paul Pally, Ariadaha, Kolkata, West Bengal 700057.'};
+const img=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+// To use your own photos, replace any img('...') with a path such as 'photos/interior.jpg'
+const PHOTOS={hero:img('1560066984-138dadb4c035',1800),about:img('1521590832167-7bcbfaa6381f')};
+const SERVICES=[
+ {title:'Hair services',icon:'Scissors',photo:img('1562322140-8baeececf3df'),items:['Haircut & Styling','Hair Wash','Hair Spa','Hair Smoothening','Hair Straightening','Hair Colouring','Hair Treatment']},
+ {title:'Beauty services',icon:'Sparkles',photo:img('1570172619644-dfd03ed5d881'),items:['Facial','Cleanup','Waxing','Threading','Manicure','Pedicure']},
+ {title:'Grooming services',icon:'User',photo:img('1503951914875-452162b0f3f1'),items:['Beard Styling','Hair Styling','Grooming']}];
+const GALLERY=[
+ ['Modern haircuts',img('1599351431202-1e0f0137899a'),'h-80'],
+ ['Hair transformations',img('1522337360788-8b13dee7a37e'),'h-56'],
+ ['Hair colouring',img('1562322140-8baeececf3df'),'h-72'],
+ ['Salon interior',img('1633681926022-84c23e8cb2d6'),'h-56'],
+ ['Beauty treatments',img('1604654894610-df63bc536371'),'h-80'],
+ ['Professional styling',img('1521590832167-7bcbfaa6381f'),'h-64']];
+const WHY=[['Scissors','Professional Hair & Beauty Care'],['Smile','Friendly Environment'],['Gem','Quality Products'],['Heart','Customer Satisfaction'],['Users','Family-Friendly Services'],['Armchair','Comfortable Salon Experience']];
+/* Replace with genuine reviews only, with the customer's permission */
+const REVIEWS=[1,2,3].map(n=>({text:`Placeholder ${n}: a genuine customer review will appear here.`,by:'Customer name (to be added)'}));
+const NAV=[['home','Home'],['about','About Us'],['services','Services'],['gallery','Gallery'],['contact','Contact']];
+const ALL=SERVICES.flatMap(s=>s.items);
+
+const Icon=({n,...p})=>{const C=I[n]||I.Star;return <C {...p}/>};
+const Photo=({src,alt,className,eager})=>{const [bad,setBad]=useState(false);
+ return bad?<div className={'ph '+className} role="img" aria-label={alt}/>:<img src={src} alt={alt} loading={eager?'eager':'lazy'} onError={()=>setBad(true)} className={'object-cover '+className}/>};
+const Reveal=({children,className,delay=0})=><motion.div className={className} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.6,delay}}>{children}</motion.div>;
+const H=({children,light})=><Reveal className="text-center mb-12"><h2 className={'font-display text-3xl md:text-5xl '+(light?'text-ivory':'text-ink')}>{children}</h2><div className="h-px w-24 mx-auto mt-5 gold"/></Reveal>;
+const Logo=()=><a href="#home" className="flex items-center gap-2 text-ivory"><span className="gold rounded-full p-2"><I.Scissors size={18}/></span><span className="font-display text-sm sm:text-lg leading-tight">HAIR ZONE<span className="block text-[11px] text-gold font-body">FAMILY SALON</span></span></a>;
+
+function Nav(){const [open,setOpen]=useState(false);
+ const links=NAV.map(([id,l])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)} className="hover:text-gold transition py-2">{l}</a>);
+ return <header className="fixed top-0 inset-x-0 z-40 bg-ink/85 backdrop-blur-md border-b border-gold/30">
+  <nav className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between text-ivory text-sm"><Logo/>
+   <div className="hidden lg:flex items-center gap-7">{links}<a href="#book" className="btn gold">Book Appointment</a></div>
+   <button className="lg:hidden p-2" aria-label="Toggle menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<I.X/>:<I.Menu/>}</button></nav>
+  <AnimatePresence>{open&&<motion.div initial={{height:0}} animate={{height:'auto'}} exit={{height:0}} className="lg:hidden overflow-hidden">
+   <div className="flex flex-col px-6 pb-5 text-ivory">{links}<a href="#book" onClick={()=>setOpen(false)} className="btn gold mt-3">Book Appointment</a></div></motion.div>}</AnimatePresence>
+ </header>}
+
+function Hero(){const {scrollY}=useScroll();const y=useTransform(scrollY,[0,800],[0,120]);
+ return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-ink text-center text-ivory">
+  <motion.div style={{y}} className="absolute inset-0"><motion.div className="w-full h-full" initial={{scale:1}} animate={{scale:1.12}} transition={{duration:14}}><Photo src={PHOTOS.hero} alt="Salon interior" eager className="w-full h-full"/></motion.div></motion.div>
+  <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/55 to-ink/90"/>
+  <div className="relative px-5 max-w-4xl pt-20">
+   <h1 className="font-display text-5xl sm:text-7xl md:text-8xl leading-tight">{['LOOK GOOD.','FEEL AMAZING.'].map((t,i)=><span key={t} className="block overflow-hidden pb-1"><motion.span className={'block '+(i?'text-gold italic':'')} initial={{y:'110%'}} animate={{y:0}} transition={{delay:1+i*.25,duration:.8}}>{t}</motion.span></span>)}</h1>
+   <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:1.7}}>
+    <p className="mt-6 text-base md:text-lg font-light max-w-2xl mx-auto">Your Beauty, Our Passion. Experience Professional Hair & Beauty Care at HAIR ZONE FAMILY SALON.</p>
+    <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center"><a href="#services" className="btn glass">Explore Our Services</a><a href="#book" className="btn gold">Book Your Appointment</a></div>
+   </motion.div></div></section>}
+
+function Services({pick}){return <section id="services" className="py-24 px-4 bg-beige"><H>Our Services</H>
+ <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">{SERVICES.map((s,i)=><Reveal key={s.title} delay={i*.1}>
+  <article className="group rounded-3xl bg-ivory overflow-hidden border border-gold/30 hover:border-gold hover:shadow-2xl transition duration-500">
+   <div className="overflow-hidden"><Photo src={s.photo} alt={s.title} className="h-56 w-full group-hover:scale-110 transition duration-700"/></div>
+   <div className="p-6"><h3 className="font-display text-2xl flex items-center gap-3 mb-3"><Icon n={s.icon} className="text-gold"/>{s.title}</h3>
+    <ul>{s.items.map(x=><li key={x}><button onClick={()=>pick(x)} aria-label={'Book '+x} className="w-full flex justify-between items-center text-left py-2.5 border-b border-beige hover:pl-2 transition-all">{x}<I.CalendarPlus size={16} className="text-gold"/></button></li>)}</ul></div></article></Reveal>)}</div>
+ <p className="text-center text-sm mt-8">Tap a service to add it to your booking.</p></section>}
+
+function Gallery(){const [at,setAt]=useState(null);const step=d=>setAt(a=>(a+d+GALLERY.length)%GALLERY.length);
+ useEffect(()=>{if(at===null)return;const k=e=>{if(e.key==='Escape')setAt(null);if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+  document.body.style.overflow='hidden';addEventListener('keydown',k);return()=>{document.body.style.overflow='';removeEventListener('keydown',k)}},[at]);
+ const B=({onClick,label,n,c})=><button aria-label={label} onClick={e=>{e.stopPropagation();onClick()}} className={'absolute glass rounded-full p-3 text-white '+c}><Icon n={n}/></button>;
+ return <section id="gallery" className="py-24 px-4"><H>Our Gallery</H>
+  <div className="max-w-6xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-5">{GALLERY.map(([c,src,h],i)=><button key={c} onClick={()=>setAt(i)} className="group relative block w-full mb-5 break-inside-avoid overflow-hidden rounded-2xl">
+   <Photo src={src} alt={c} className={'w-full group-hover:scale-110 transition duration-700 '+h}/><span className="absolute bottom-0 inset-x-0 p-4 text-left text-ivory font-display text-lg bg-gradient-to-t from-ink/85">{c}</span></button>)}</div>
+  <AnimatePresence>{at!==null&&<motion.div role="dialog" aria-modal="true" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setAt(null)} className="fixed inset-0 z-50 bg-ink/95 flex flex-col items-center justify-center p-4">
+   <Photo key={at} src={GALLERY[at][1]} alt={GALLERY[at][0]} className="max-h-[75vh] w-auto max-w-full min-h-[40vh] min-w-[60vw] !object-contain rounded-xl"/><p className="text-ivory mt-4 font-display">{GALLERY[at][0]}</p>
+   <B label="Close" n="X" c="top-4 right-4" onClick={()=>setAt(null)}/><B label="Previous" n="ChevronLeft" c="left-3 bottom-6" onClick={()=>step(-1)}/><B label="Next" n="ChevronRight" c="right-3 bottom-6" onClick={()=>step(1)}/></motion.div>}</AnimatePresence></section>}
+
+function Reviews(){const [i,setI]=useState(0);const n=REVIEWS.length;
+ return <section className="py-24 px-4 bg-ink text-center text-ivory"><H light>Customer Testimonials</H>
+  <div className="max-w-2xl mx-auto glass rounded-3xl p-8 md:p-12"><I.Quote className="mx-auto text-gold mb-5"/>
+   <AnimatePresence mode="wait"><motion.div key={i} initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}><p className="font-display italic text-xl">{REVIEWS[i].text}</p><p className="text-gold mt-4 text-sm">{REVIEWS[i].by}</p></motion.div></AnimatePresence>
+   <div className="flex justify-center gap-4 mt-7"><button aria-label="Previous review" className="btn glass !p-3" onClick={()=>setI((i+n-1)%n)}><I.ChevronLeft/></button><button aria-label="Next review" className="btn glass !p-3" onClick={()=>setI((i+1)%n)}><I.ChevronRight/></button></div></div></section>}
+
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function Booking({f,setF}){const [err,setErr]=useState({});const [link,setLink]=useState('');
+ const set=e=>{setF({...f,[e.target.name]:e.target.value});setErr({...err,[e.target.name]:''});setLink('')};
+ const submit=e=>{e.preventDefault();const x={};const ph=f.phone.replace(/[\s-]/g,'');
+  if(f.name.trim().length<2)x.name='Enter your name.';
+  if(!/^(\+91|91|0)?[6-9]\d{9}$/.test(ph))x.phone='Enter a valid 10-digit mobile number.';
+  if(!f.service)x.service='Choose a service.';
+  if(!f.date||f.date<today())x.date='Choose today or a later date.';
+  if(!f.time||(f.date===today()&&f.time<=new Date().toTimeString().slice(0,5)))x.time='Choose an upcoming time.';
+  setErr(x);if(Object.keys(x).length)return;
+  const msg=`Hello ${SALON.name}, I would like to book an appointment.\n\nName: ${f.name.trim()}\nPhone: ${f.phone}\nService: ${f.service}\nDate: ${f.date.split('-').reverse().join('/')}\nTime: ${f.time}\nMessage: ${f.note.trim()||'-'}`;
+  const url=`https://wa.me/${SALON.wa}?text=${encodeURIComponent(msg)}`;setLink(url);window.open(url,'_blank','noopener')};
+ const field=(name,label,el)=><label className="block text-sm font-medium">{label}{React.cloneElement(el,{name,value:f[name],onChange:set,className:'field mt-1','aria-invalid':!!err[name]})}{err[name]&&<span role="alert" className="text-red-700 text-xs">{err[name]}</span>}</label>;
+ return <section id="book" className="py-24 px-4 bg-beige"><H>Book an Appointment</H>
+  <Reveal><form noValidate onSubmit={submit} className="max-w-3xl mx-auto bg-ivory/80 backdrop-blur rounded-3xl border border-gold/50 shadow-xl p-6 md:p-10 grid md:grid-cols-2 gap-5">
+   {field('name','Customer Name',<input autoComplete="name"/>)}
+   {field('phone','Phone Number',<input type="tel" autoComplete="tel"/>)}
+   <div className="md:col-span-2">{field('service','Select Service',<select><option value="">Choose a service</option>{SERVICES.map(s=><optgroup key={s.title} label={s.title}>{s.items.map(x=><option key={x}>{x}</option>)}</optgroup>)}</select>)}</div>
+   {field('date','Preferred Date',<input type="date" min={today()}/>)}
+   {field('time','Preferred Time',<input type="time"/>)}
+   <div className="md:col-span-2">{field('note','Additional Message (optional)',<textarea rows="3" maxLength="500"/>)}</div>
+   <button className="btn gold md:col-span-2 text-lg"><I.MessageCircle/>BOOK NOW</button>
+   <p className="md:col-span-2 text-xs text-center">WhatsApp opens with your details. Press send there; the salon will confirm your slot.</p>
+   {link&&<a href={link} target="_blank" rel="noopener" className="md:col-span-2 text-center underline">WhatsApp didn’t open? Tap here</a>}
+  </form></Reveal></section>}
+
+const Call=({c})=><a href={'tel:+'+SALON.wa} className={'btn '+c}><I.Phone size={18}/>Call now</a>;
+const Chat=({c})=><a href={'https://wa.me/'+SALON.wa} target="_blank" rel="noopener" className={'btn '+c}><I.MessageCircle size={18}/>WhatsApp us</a>;
+
+function App(){
+ const [loading,setL]=useState(true);const [f,setF]=useState({name:'',phone:'',service:'',date:'',time:'',note:''});
+ useEffect(()=>{const t=setTimeout(()=>setL(false),900);return()=>clearTimeout(t)},[]);
+ const pick=s=>{setF(p=>({...p,service:s}));document.getElementById('book').scrollIntoView()};
+ return <MotionConfig reducedMotion="user">
+  <AnimatePresence>{loading&&<motion.div exit={{opacity:0}} className="fixed inset-0 z-[60] bg-ink flex flex-col items-center justify-center text-gold"><motion.div animate={{rotate:[0,-20,20,0]}} transition={{repeat:Infinity,duration:1}}><I.Scissors size={44}/></motion.div><p className="font-display mt-4">HAIR ZONE</p></motion.div>}</AnimatePresence>
+  <Nav/><main><Hero/>
+  <section id="about" className="py-24 px-5"><div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+   <Reveal><div className="arch max-w-md mx-auto"><Photo src={PHOTOS.about} alt="Inside a salon" className="w-full h-[30rem]"/></div></Reveal>
+   <Reveal><h2 className="font-display text-3xl md:text-5xl leading-tight mb-6">WELCOME TO HAIR ZONE FAMILY SALON</h2><p className="leading-8">At HAIR ZONE FAMILY SALON, we believe everyone deserves to look and feel their best. Our salon offers a welcoming atmosphere where style, beauty and personal care come together. Whether you're looking for a fresh haircut, a beautiful hairstyle or a complete grooming experience, we're here to help you feel confident and refreshed.</p><a href="#book" className="btn gold mt-8">Book a visit</a></Reveal></div></section>
+  <Services pick={pick}/>
+  <section className="py-24 px-4"><H>Why Choose Us?</H><div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-12">{WHY.map(([n,t],i)=><Reveal key={t} delay={i*.07} className="text-center group"><span className="inline-flex p-5 rounded-full border border-gold text-gold group-hover:bg-ink group-hover:rotate-6 transition duration-300"><Icon n={n} size={28}/></span><h3 className="font-display text-lg mt-4">{t}</h3></Reveal>)}</div></section>
+  <Gallery/><Reviews/><Booking f={f} setF={setF}/>
+  <section id="contact" className="py-24 px-4"><H>Contact Us</H><div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+   <div className="space-y-4">{[['Store','Salon',SALON.name],['Phone','Phone',SALON.phone],['MapPin','Address',SALON.address]].map(([n,l,v])=><div key={l} className="flex gap-4 p-5 rounded-2xl bg-white border border-gold/30"><Icon n={n} className="text-gold shrink-0"/><div><h3 className="font-semibold">{l}</h3><p>{v}</p></div></div>)}
+    <div className="flex flex-wrap gap-3"><Call c="gold"/><Chat c="bg-ink text-ivory"/></div></div>
+   <div><iframe title="Map to Hair Zone Family Salon" loading="lazy" className="w-full h-96 rounded-3xl border border-gold" src={'https://www.google.com/maps?q='+encodeURIComponent(SALON.name+', '+SALON.address)+'&output=embed'}/><a className="inline-block mt-3 underline" target="_blank" rel="noopener" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(SALON.address)}>Get directions</a></div></div></section>
+  </main>
+  <footer className="bg-ink text-beige border-t-2 border-gold px-5 py-14 text-sm"><div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+   <div><Logo/></div>
+   <div><h3 className="text-gold mb-3 font-semibold">Quick links</h3>{NAV.map(([id,l])=><a key={id} href={'#'+id} className="block py-1 hover:text-gold">{l}</a>)}</div>
+   <div><h3 className="text-gold mb-3 font-semibold">Services</h3><p className="leading-7">{ALL.join(', ')}</p></div>
+   <div><h3 className="text-gold mb-3 font-semibold">Visit or call</h3><a href={'tel:+'+SALON.wa} className="block mb-2">{SALON.phone}</a><p>{SALON.address}</p></div></div>
+   <p className="text-center mt-12 text-xs">© {new Date().getFullYear()} {SALON.name}. All rights reserved.</p></footer>
+ </MotionConfig>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
